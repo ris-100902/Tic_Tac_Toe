@@ -32,6 +32,11 @@ class Main{
                 Logger.getInstance().logMove(game.getBoard().printBoard());
             }
         }
+        if (game.getGameState() == GameState.DRAW) {
+            Logger.getInstance().logMove("Game Draw");
+        } else {
+            Logger.getInstance().logMove("Player " + game.getWinner() + " won");
+        }
         Logger.getInstance().logMove("Logger Thread stopped");
         loggerThread.join();
     }
