@@ -45,10 +45,11 @@ class LoggerThread extends Thread{
         while (true){
             try {
                 String message = Logger.queue.take();
-                IO.println("[LOG] : " + message);
                 if (message.equals("Logger Thread stopped")) {
+                    IO.println(message);
                     break;
                 }
+                IO.println("[LOG] : " + message);
             } catch (InterruptedException ex) {
                 System.getLogger(LoggerThread.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
