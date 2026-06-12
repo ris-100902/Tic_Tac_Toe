@@ -5,6 +5,7 @@ import enums.PlayerSymbol;
 public class Board{
     int size;
     Cell[][]grid;
+    StringBuilder boardPrint;
 
     Board(int size) {
         this.size = size;
@@ -65,13 +66,17 @@ public class Board{
     }
 
     
-    public void printBoard() {
+    public String printBoard() {
+        boardPrint = new StringBuilder();
         for (int i=0;i<size;i++) {
+            StringBuilder row = new StringBuilder();
+            if (i>0) row.append("        ");
             for (int j=0;j<size;j++) {
-                IO.print(grid[i][j].getSymbol() + " ");
+                row.append(grid[i][j]).append(" ");
             }
-            IO.println();
+            boardPrint.append(row.append("\n").toString());
         }
+        return boardPrint.toString();
     }
 
     boolean isFull() {

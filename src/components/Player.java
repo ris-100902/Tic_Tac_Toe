@@ -24,5 +24,10 @@ public class Player{
 
     public MoveStrategy getMoveStrategy(){
         return moveStrategy;
-    } 
+    }
+
+    @Override
+    public String toString(){
+        return this.name;
+    }
 }

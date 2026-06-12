@@ -1,19 +1,24 @@
 package logger;
 
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+
 public class Logger {
-    public static Logger logger;
+    private static Logger logger;
+    public static BlockingQueue<String>queue;
 
     private Logger() {
     }
 
-    public static Logger getInstance() {
+    public static synchronized Logger getInstance() {
         if (logger==null) {
-            Logger.logger = new Logger();
+            logger = new Logger();
+            queue = new LinkedBlockingQueue<>();
         }
         return logger;
     }
 
-    public void logMove(String message) {
-        IO.println("[LOG] : " + message);
+    public void logMove(String message) throws InterruptedException{
+        queue.put(message);
     }
 }

@@ -20,4 +20,9 @@ public class Cell{
     public PlayerSymbol getSymbol() {
         return symbol;
     }
+
+    @Override
+    public String toString() {
+        return symbol == null ? "_" : symbol.toString();
+    }
 }

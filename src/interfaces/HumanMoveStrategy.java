@@ -1,6 +1,8 @@
 package interfaces;
 
 import components.Board;
+import logger.Logger;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -8,12 +10,12 @@ import java.io.InputStreamReader;
 public class HumanMoveStrategy implements MoveStrategy {
     
     @Override
-    public Move nextMove(Board board){
+    public Move nextMove(Board board) throws InterruptedException {
         final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         try {
-            IO.println("Input row number : ");
+            Logger.getInstance().logMove("Input row number : ");
             int row = Integer.parseInt(br.readLine());
-            IO.println("Input column number : ");
+            Logger.getInstance().logMove("Input column number : ");
             int column = Integer.parseInt(br.readLine());
 
             return new Move(row, column);
