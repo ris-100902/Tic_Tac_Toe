@@ -6,12 +6,11 @@ import interfaces.MoveStrategy;
 public class Player{
     private final String name;
     private final PlayerSymbol symbol;
-    private final MoveStrategy moveStrategy;
+    private MoveStrategy moveStrategy;
 
-    public Player(String name, PlayerSymbol symbol, MoveStrategy moveStrategy) {
+    public Player(String name, PlayerSymbol symbol) {
         this.name = name;
         this.symbol = symbol;
-        this.moveStrategy = moveStrategy;
     }
 
     public String getName () {
@@ -20,6 +19,10 @@ public class Player{
 
     public PlayerSymbol getSymbol() {
         return symbol;
+    }
+
+    public void setMoveStrategy(MoveStrategy mvStrategy) {
+        this.moveStrategy = mvStrategy;
     }
 
     public MoveStrategy getMoveStrategy(){

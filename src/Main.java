@@ -1,18 +1,16 @@
 import components.Game;
 import components.Player;
 import enums.GameState;
-import enums.PlayerSymbol;
-import interfaces.AIMoveStrategy;
-import interfaces.HumanMoveStrategy;
 import interfaces.Move;
+import java.io.IOException;
 import logger.Logger;
 
 class Main{
-    public static void main(String[]args) throws InterruptedException{
-        
-        Player p1 = new Player("A", PlayerSymbol.O, new HumanMoveStrategy());
-        Player p2 = new Player("B", PlayerSymbol.X, new AIMoveStrategy());
-        Game game = new Game.GameBuilder().setPlayer1(p1).setPlayer2(p2).setSize(3).build();
+    public static void main(String[]args) throws InterruptedException, IOException{
+
+        // Player p1 = new Player("A", PlayerSymbol.O, new HumanMoveStrategy());
+        // Player p2 = new Player("B", PlayerSymbol.X, new AIMoveStrategy());
+        Game game = new Game.GameBuilder().setSize(3).build();
     
         game.createBoard();
         IO.println("Game initialized");

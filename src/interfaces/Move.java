@@ -2,7 +2,7 @@ package interfaces;
 
 public class Move{
     int r, c;
-    Move(int r, int c) {
+    public Move(int r, int c) {
         this.r = r;
         this.c = c;
     }
